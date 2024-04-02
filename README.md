@@ -11,8 +11,8 @@ local simpleConcepts = require('simpleConcepts')
 ### Button
 the button class is a simple button with the following arguments:
 * `text` (string): the text label of the button,
-* `textColor` (`{r, g, b, a}`): the color for the label,
-* `buttonColor` (`{r, g, b, a}`): the color for the background (rectangle) of the button,
+* `textColor` (computercraft color): the color for the label,
+* `buttonColor` (computercraft color): the color for the background (rectangle) of the button,
 * `x` (number): the top left x co-ord of the button,
 * `y` (number): the top left y co-ord of the button,
 * `width` (number): the width of the button,
@@ -30,8 +30,8 @@ local button
 function obsi.load()
 	button = simpleConcepts.ui.button(
 		'ping',
-		{0,0,0,1},
-		{1,0,1,1},
+		colors.white,
+		colors.red
 		60,
 		60,
 		120,
