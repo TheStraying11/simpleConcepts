@@ -1,3 +1,4 @@
+local obsi = require("obsi")
 --[[
     Ui Elements
 ]]
