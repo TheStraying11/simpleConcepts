@@ -54,3 +54,13 @@ obsi.init()
 ```
 
 `handleTouch` returns `true` when it invokes the callback. The callback receives the button instance and the original `x`, `y`, and mouse button values. Pass `"character"` for terminal mouse or monitor events. The default input uses drawing pixels.
+
+### Dropdown
+
+Create a dropdown with `ui.dropdown(text, textColor, buttonColor, x, y, width, rowHeight, options, callback, optional)`. Geometry uses Obsi drawing pixels and `options` is an array of strings. The callback receives the dropdown, the chosen string, its one-based index, and the mouse button.
+
+Draw the dropdown after any controls that it can overlap. Forward clicks to `handleTouch(x, y, mouseButton, coordinates)` before the underlying controls. Clicking the header toggles the list, clicking an option selects it, and clicking outside closes the list. Pass `"character"` for terminal mouse and monitor events.
+
+Forward mouse wheel events to `handleScroll(direction, x, y, coordinates)`. An open dropdown consumes wheel events over the header and list. By default, it shows up to five options at a time. Set `maxVisible`, `optionColor`, `selectedColor`, or `borderColor` in the optional table to customize the menu.
+
+Use `setOptions(options)` to replace the options while keeping the selection if it is still available. Use `setExpanded(false)` to close the list from another event such as Escape. The current selection is available as `dropdown.selected`.
