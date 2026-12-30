@@ -34,10 +34,10 @@ function obsi.load()
 		'ping',
 		colors.white,
 		colors.red,
-		60,
-		60,
-		120,
-		120,
+		3,
+		4,
+		20,
+		9,
 		function(button, x, y, mouseButton)
 			print('pong')
 		end
