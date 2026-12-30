@@ -9,7 +9,7 @@ local simpleConcepts = require('simpleConcepts')
 	
 ## Classes
 ### Button
-the button class is a simple button with the following arguments:
+Button geometry uses Obsi drawing pixels.
 * `text` (string): the text label of the button,
 * `textColor` (computercraft color): the color for the label,
 * `buttonColor` (computercraft color): the color for the background (rectangle) of the button,
@@ -20,33 +20,37 @@ the button class is a simple button with the following arguments:
 * `callback` (function): a callback function for when the button is pressed,
 * `optional` (table): this is a table filled with optional keyword arguments, these are as follows:
 	- `mode = 'fill'` (string): mode passed to obsi.graphics.rectangle
-	- `textLimit = love.graphics.getWidth()` (number): limit passed to obsi.graphics.printf,
+	- `textLimit` (number) caps the label length in characters. By default the label is clipped to fit the button.
+	- `borderColor` (ComputerCraft color) draws a border when supplied.
 
 
 the button is used as follows: 
 ```lua
+local obsi = require('obsi')
 local simpleConcepts = require('simpleConcepts')
 local button
 function obsi.load()
 	button = simpleConcepts.ui.button(
 		'ping',
 		colors.white,
-		colors.red
+		colors.red,
 		60,
 		60,
 		120,
 		120,
-		function(object, x, y, button)
+		function(button, x, y, mouseButton)
 			print('pong')
 		end
 	)
 end
-function obsi.graphics.draw()
+function obsi.draw()
 	button:draw()
 end
-function obsi.mousepressed(x, y, button)
-	button:handleTouch(x, y, button)
+function obsi.onMousePress(x, y, mouseButton)
+	button:handleTouch(x, y, mouseButton, "character")
 end
+
+obsi.init()
 ```
 
-this will draw a simple button and handle when it is clicked, the callback function is passed the actual button object, the x position, the y position, and the mouse button that clicked it, so you can do further checks inside it, the only check performed for you is whether the click landed on the button
+`handleTouch` returns `true` when it invokes the callback. The callback receives the button instance and the original `x`, `y`, and mouse button values. Pass `"character"` for terminal mouse or monitor events. The default input uses drawing pixels.
